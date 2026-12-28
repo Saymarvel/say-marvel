@@ -19,10 +19,10 @@
 .chk-fixes li{line-height:1.5}
 .chk-field{display:grid;gap:7px;margin-bottom:12px}
 .chk-field label{font-size:15px;font-weight:600}
-.chk-field input,.chk-field select{width:100%;min-height:50px;padding:0 15px;border:1.5px solid rgba(255,255,255,.4);border-radius:11px;background:transparent;color:inherit;font:inherit;font-size:16px}
+html body .chk-field input,html body .chk-field select{width:100%;min-height:50px;padding:0 15px;border:1.5px solid rgba(255,255,255,.4)!important;border-radius:11px!important;background:transparent!important;color:inherit!important;font:inherit;font-size:16px!important;box-shadow:none}
 .chk-field select option{color:#10271b}
-html[data-theme="light"] .chk-field input,html[data-theme="light"] .chk-field select{border-color:#7d9184}
-.chk-field [aria-invalid]{border-color:#e5533d}
+html[data-theme="light"] body .chk-field input,html[data-theme="light"] body .chk-field select{border-color:#7d9184!important}
+html body .chk-field [aria-invalid]{border-color:#e5533d!important}
 .chk-loading{display:flex;align-items:center;gap:12px;font-weight:600}
 .chk-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(127,160,138,.3);border-top-color:#2fae48;animation:chk-spin 1s linear infinite}
 @keyframes chk-spin{to{transform:rotate(360deg)}}
@@ -55,3 +55,4 @@ html body .news-check .news-side p.news-note{margin:0;font-size:13px;color:#cfe9
 .chk-page .chk-summary h2{margin:0 0 6px}
 .chk-page .chk-box{border:1px solid rgba(127,160,138,.3);border-radius:18px;padding:22px 24px}
 .chk-page .chk-box h3{margin:0 0 14px}
+.chk-msg{min-height:1.5em;margin:12px 0;font-size:15px}
