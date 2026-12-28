@@ -7,6 +7,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/industry-portfolios/clean-life",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/clean-life.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/assets/industry-captures/clean-life/:path*",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/industry-portfolios/nkari-real-estate",
       "destination": "/work",
       "permanent": false
