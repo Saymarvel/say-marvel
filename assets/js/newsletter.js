@@ -19,7 +19,7 @@
     el.onload = resolve; el.onerror = resolve; document.head.append(el);
   });
   const ready = Promise.all([
-    loadOnce('link', { rel: 'stylesheet', href: root + 'assets/css/website-checker.css?v=20261228' }),
+    loadOnce('link', { rel: 'stylesheet', href: root + 'assets/css/website-checker.css?v=20261228b' }),
     loadOnce('script', { src: root + 'assets/js/website-checker.js?v=20261228' }),
   ]);
 
