@@ -57,6 +57,13 @@
 .px-gallery .px-note{margin:12px 2px 0}
 .px.is-short .px-gallery{padding-bottom:4px}
 
+/* Email projects: the flow picture and the timing label above each email */
+.px-flow{margin:clamp(26px,2.8vw,38px) 0 0;border-radius:var(--px-r);overflow-x:auto}
+.px-flow a{display:block}
+.px-flow img{display:block;width:100%;height:auto;border-radius:var(--px-r)}
+.px .px-row .px-when{font-size:13px;font-weight:650;margin-bottom:4px}
+.px-again{margin-top:var(--px-pad)}
+
 .px-next{padding:0 0 var(--px-gap)}
 .px.is-short .px-next{padding-top:var(--px-gap)}
 .px-next-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--px-gap)}
@@ -95,6 +102,7 @@
   .px-tile.is-phone img,.px-tile.is-phone.is-half img{width:52%;border-width:4px;border-radius:15px}
   .px-row,.px-row.is-four{grid-template-columns:minmax(0,1fr);gap:18px}
   .px .px-body p{font-size:16px}
+  .px-flow img{width:720px;max-width:none}
   .px-swatches span{padding:34px 8px 10px;font-size:10px}
   .px-next-project{grid-template-columns:minmax(0,1fr);min-height:0}
   .px-next-project>span{padding:16px 16px 14px;gap:4px}
