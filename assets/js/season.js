@@ -90,7 +90,7 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    for (let i = 0; i < flakes.length; i++) {
+    for (let i = 0; on && i < flakes.length; i++) {
       let f = flakes[i];
       f.p += dt * f.sway;
       const dx = f.x - pointer.x, dy = f.y - pointer.y, near = dx * dx + dy * dy;
@@ -106,7 +106,7 @@
       else ctx.drawImage(sprite, f.x - r, f.y - r, r * 2, r * 2);
     }
 
-    if (sparks && (nextBurst -= dt) < 0) { spray(rand(width * .1, width * .9), rand(height * .12, height * .45), 70, 420); nextBurst = rand(3, 6); }
+    if (on && sparks && (nextBurst -= dt) < 0) { spray(rand(width * .1, width * .9), rand(height * .12, height * .45), 70, 420); nextBurst = rand(3, 6); }
     if (sparksOn.length) {
       ctx.lineCap = 'round';
       ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
@@ -131,20 +131,21 @@
   };
   const run = () => {
     cancelAnimationFrame(frame);
-    if (on && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    // Switched off, the snow and bursts stop but the light behind the mouse stays.
+    if ((on || mouse) && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
     else { sparksOn = []; ctx.clearRect(0, 0, width, height); }
   };
 
   let moved = 0;
   if (mouse) addEventListener('pointermove', event => {
-    if (!on) return;
+    const lively = on && sparks;
     if (pointer.x < -900) { pointer.gx = event.clientX; pointer.gy = event.clientY; }
     moved += Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
     pointer.x = event.clientX; pointer.y = event.clientY;
     pointer.glow = Math.min(1, pointer.glow + .12);
-    if (moved > (sparks ? 12 : 70)) { moved = 0; spray(pointer.x, pointer.y, sparks ? 4 : 1, sparks ? 170 : 60); }
+    if (moved > (lively ? 12 : 70)) { moved = 0; spray(pointer.x, pointer.y, lively ? 4 : 1, lively ? 170 : 60); }
   }, { passive: true });
-  addEventListener('pointerdown', event => { if (on) spray(event.clientX, event.clientY, sparks ? 34 : 14, sparks ? 300 : 170); }, { passive: true });
+  addEventListener('pointerdown', event => { if (on || mouse) spray(event.clientX, event.clientY, on && sparks ? 34 : 14, on && sparks ? 300 : 170); }, { passive: true });
 
   // One switch, two places: an icon in the navigation bar and a text link in the footer.
   const buttons = [], effect = snow ? 'snow' : 'sparks';
