@@ -3292,6 +3292,9 @@ html[data-theme="light"] .cta-band .container{padding:clamp(24px,3.8vw,44px)!imp
 .season-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900}
 .season-toggle{padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .season-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.season-nav-toggle{position:relative}
+.season-nav-toggle.is-off>span{opacity:.5}
+.season-nav-toggle.is-off::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(-45deg)}
 
 /* Headings that had no light-mode colour of their own */
 :where(html[data-theme="light"]) :is(h1,h2,h3,h4,h5,h6){color:#10271b}

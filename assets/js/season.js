@@ -9,7 +9,7 @@
   const january = forced ? forced === 'newyear' : month === 0;
   const year = january && forced && month !== 0 ? now.getFullYear() + 1 : now.getFullYear();
 
-  const line = document.querySelector('.footer-bottom span:last-child');
+  const line = document.querySelector('.footer-bottom span:last-of-type');
   if (january) {
     const copyright = document.querySelector('.footer-bottom span:first-child');
     if (copyright) copyright.textContent = `© ${year} Oyeola Online`;
@@ -56,7 +56,7 @@
   // Depth: most flakes are far, small and slow; a few pass close to the eye, large and out of focus.
   const flake = top => {
     const near = Math.random() < .07, z = near ? rand(.85, 1) : Math.pow(Math.random(), 1.8) * .75;
-    const r = near ? rand(10, 18) : 2 + z * 6.5;
+    const r = near ? rand(7, 12) : 1.5 + z * 4.5;
     return { near, z, r, x: rand(-40, width + 40), y: top ? -r * 2 : rand(-20, height), v: 26 + z * 78, p: rand(0, 6.28), sway: rand(.5, 1.3), turn: rand(-.6, .6), a: near ? rand(.3, .5) : .55 + z * .45, i: Math.floor(rand(0, 6)), vx: 0 };
   };
   const size = () => {
@@ -90,7 +90,7 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    for (let i = 0; i < flakes.length; i++) {
+    for (let i = 0; on && i < flakes.length; i++) {
       let f = flakes[i];
       f.p += dt * f.sway;
       const dx = f.x - pointer.x, dy = f.y - pointer.y, near = dx * dx + dy * dy;
@@ -106,7 +106,7 @@
       else ctx.drawImage(sprite, f.x - r, f.y - r, r * 2, r * 2);
     }
 
-    if (sparks && (nextBurst -= dt) < 0) { spray(rand(width * .1, width * .9), rand(height * .12, height * .45), 70, 420); nextBurst = rand(3, 6); }
+    if (on && sparks && (nextBurst -= dt) < 0) { spray(rand(width * .1, width * .9), rand(height * .12, height * .45), 70, 420); nextBurst = rand(3, 6); }
     if (sparksOn.length) {
       ctx.lineCap = 'round';
       ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
@@ -131,28 +131,40 @@
   };
   const run = () => {
     cancelAnimationFrame(frame);
-    if (on && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    // Switched off, the snow and bursts stop but the light behind the mouse stays.
+    if ((on || mouse) && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
     else { sparksOn = []; ctx.clearRect(0, 0, width, height); }
   };
 
   let moved = 0;
   if (mouse) addEventListener('pointermove', event => {
-    if (!on) return;
+    const lively = on && sparks;
     if (pointer.x < -900) { pointer.gx = event.clientX; pointer.gy = event.clientY; }
     moved += Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
     pointer.x = event.clientX; pointer.y = event.clientY;
     pointer.glow = Math.min(1, pointer.glow + .12);
-    if (moved > (sparks ? 12 : 70)) { moved = 0; spray(pointer.x, pointer.y, sparks ? 4 : 1, sparks ? 170 : 60); }
+    if (moved > (lively ? 12 : 70)) { moved = 0; spray(pointer.x, pointer.y, lively ? 4 : 1, lively ? 170 : 60); }
   }, { passive: true });
-  addEventListener('pointerdown', event => { if (on) spray(event.clientX, event.clientY, sparks ? 34 : 14, sparks ? 300 : 170); }, { passive: true });
+  addEventListener('pointerdown', event => { if (on || mouse) spray(event.clientX, event.clientY, on && sparks ? 34 : 14, on && sparks ? 300 : 170); }, { passive: true });
 
-  if (line) {
+  // One switch, two places: an icon in the navigation bar and a text link in the footer.
+  const buttons = [], effect = snow ? 'snow' : 'sparks';
+  const label = () => buttons.forEach(({ button, icon }) => {
+    const text = `${on ? 'Turn off' : 'Turn on'} the ${effect}`;
+    if (icon) { button.setAttribute('aria-label', text); button.title = text; button.classList.toggle('is-off', !on); }
+    else button.textContent = text;
+  });
+  const addButton = (after, className, icon) => {
+    if (!after) return;
     const button = document.createElement('button');
-    button.type = 'button'; button.className = 'season-toggle';
-    const label = () => { button.textContent = `${on ? 'Turn off' : 'Turn on'} the ${snow ? 'snow' : 'sparks'}`; };
+    button.type = 'button'; button.className = className;
+    if (icon) button.innerHTML = `<span aria-hidden="true">${icon}</span>`;
     button.addEventListener('click', () => { on = !on; try { localStorage.setItem('oyeola-season', on ? 'on' : 'off'); } catch (e) {} label(); run(); });
-    label(); line.after(button);
-  }
+    buttons.push({ button, icon }); after.after(button);
+  };
+  addButton(document.querySelector('.studio-header-actions .theme-toggle'), 'theme-toggle season-nav-toggle', snow ? '❄\uFE0E' : '✦');
+  addButton(line, 'season-toggle');
+  label();
   addEventListener('resize', size);
   document.addEventListener('visibilitychange', run);
   size(); run();
