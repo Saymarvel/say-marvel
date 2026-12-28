@@ -293,16 +293,6 @@
       "permanent": true
     },
     {
-      "source": "/website-check",
-      "destination": "/websites",
-      "permanent": true
-    },
-    {
-      "source": "/website-check.html",
-      "destination": "/websites",
-      "permanent": true
-    },
-    {
       "source": "/operations-check",
       "destination": "/operations",
       "permanent": true
@@ -653,5 +643,10 @@
       "source": "/blog-sitemap.xml",
       "destination": "/api/blog-sitemap"
     }
-  ]
+  ],
+  "functions": {
+    "api/website-check.js": {
+      "maxDuration": 60
+    }
+  }
 }
