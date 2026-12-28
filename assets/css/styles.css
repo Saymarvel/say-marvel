@@ -3354,3 +3354,15 @@ html body .news .news-small{margin:0;font-size:13px;opacity:.85}
 .checklist label span span{display:block;margin-top:5px;font-size:16px;line-height:1.55;opacity:.85}
 .checklist-count{position:sticky;bottom:14px;width:max-content;padding:11px 20px;border-radius:99px;background:#0d2316;color:#fff!important;font-weight:600}
 @media print{header,footer,.season-canvas,.checklist-count,.actions{display:none!important}}
+
+/* Showcase mockups: finished pictures with the brand colour behind each website */
+.oy-showcase{display:block;width:100%;overflow:hidden;border-radius:inherit;line-height:0}
+.oy-showcase img,.oy-mockup-link .oy-showcase img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:10/7;object-fit:cover!important;object-position:center!important}
+.pp-grid-image .oy-showcase{height:100%}.pp-grid-image .oy-showcase img{height:100%!important}
+.oy-showcase-section{padding:clamp(24px,4vw,56px) 0}
+.oy-showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.oy-showcase-grid.is-single{grid-template-columns:minmax(0,1fr)}
+.oy-showcase-grid .oy-showcase,.oy-industry-device-section .oy-showcase{border-radius:clamp(12px,1.6vw,22px)}
+@media(max-width:760px){.oy-showcase-grid{grid-template-columns:minmax(0,1fr)}}
+.service-related-work article>a>img[src*="/showcase/"]{height:auto;aspect-ratio:10/7}
+.pp-grid-image>.oy-showcase~.pp-media-tag{top:auto;bottom:12px}
