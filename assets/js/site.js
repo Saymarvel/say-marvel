@@ -624,7 +624,7 @@
     bar.inert = true;
     [document.querySelector('main > section'), document.querySelector('.cta-band'), document.querySelector('footer.footer')].forEach(part => part && watch.observe(part));
   }
-  load('assets/js/cursor.js');
+  load('assets/js/cursor.js?v=20261230');
   load('assets/js/season.js');
   load('assets/js/newsletter.js?v=20261229');
   load('assets/js/portfolio-hydration.js');
