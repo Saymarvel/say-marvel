@@ -95,16 +95,16 @@
             <button class="studio-menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
           </div>
           <nav class="studio-menu-nav" aria-label="Primary navigation">
-            <a class="${active==='work'?'active':''}" href="${root}work.html"><span>01</span>Services</a>
-            <a class="${active==='showroom'?'active':''}" href="${root}showroom/index.html"><span>02</span>Platforms</a>
-            <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
-            <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
+            <a class="${active==='services'?'active':''}" href="${root}services.html"><span>01</span>Services</a>
+            <a class="${active==='industries'?'active':''}" href="${root}industries.html"><span>02</span>Industries</a>
+            <a class="${active==='platforms'?'active':''}" href="${root}platforms.html"><span>03</span>Platforms</a>
+            <a class="${active==='operations'?'active':''}" href="${root}operations.html"><span>04</span>Operations</a>
             <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
             <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
-            <div><small>Services</small><a href="${root}websites.html">Travel website development</a><a href="${root}platforms.html">Booking systems</a><a href="${root}operations.html">OTA distribution support</a><a href="${root}additional-services.html">Booking operations</a><a href="${root}additional-services.html">Hospitality technology</a></div>
-            <div><small>Connect</small><a href="mailto:hello@saymarvel.com">Email</a><a href="" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
+            <div><small>Services</small><a href="${root}services.html">Travel website development</a><a href="${root}platforms.html">Booking systems &amp; platforms</a><a href="${root}operations.html">Booking operations support</a><a href="${root}industries.html">Industries served</a></div>
+            <div><small>Connect</small><a href="mailto:hello@saymarvel.com">Email</a><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
             <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's discuss your requirements <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
@@ -124,7 +124,7 @@
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/logo-horizontal-dark.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Travel technology. Better connected bookings.</p><div class="footer-socials"><a class="social-icon-link" href="https://www.instagram.com//" target="_blank" rel="me noopener noreferrer" aria-label="Oyeola on Instagram">${instagramIcon}</a><a class="social-icon-link" href="https://www.linkedin.com/in//" target="_blank" rel="noopener noreferrer" aria-label="Yusuf Sodiq on LinkedIn">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}work.html">Services</a><br><a href="${root}showroom/index.html">Platform directory</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:hello@saymarvel.com">hello@saymarvel.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Travel technology and operations support.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/logo-horizontal-dark.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Travel technology. Better connected bookings.</p><div class="footer-socials"><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Services</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}about.html">About SAY MARVEL</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Discuss your business</a><br><a href="mailto:hello@saymarvel.com">hello@saymarvel.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Travel technology and operations support.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
