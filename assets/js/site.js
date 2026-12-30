@@ -21,7 +21,7 @@
     : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
     : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
-    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
+    : path.includes('/blog') || path.includes('/insights') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   document.documentElement.classList.add('site-ready');
 
   // Continuous four-word hero: text remains meaningful if JavaScript is unavailable.
@@ -98,7 +98,7 @@
             <a class="${active==='work'?'active':''}" href="${root}services.html"><span>01</span>Our approach</a>
             <a class="${active==='showroom'?'active':''}" href="${root}services.html"><span>02</span>Travel solutions</a>
             <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
-            <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
+            <a class="${active==='blog'?'active':''}" href="${root}insights.html"><span>04</span>Insights</a>
             <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
             <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
@@ -124,7 +124,7 @@
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/say-marvel-logo.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="/contact.html" target="_blank" rel="me noopener noreferrer" aria-label="SAY MARVEL contact">${instagramIcon}</a><a class="social-icon-link" href="/contact.html" target="_blank" rel="noopener noreferrer" aria-label="SAY MARVEL contact">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Our approach</a><br><a href="${root}services.html">Travel solutions</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Booking system setup</a><br><a href="${root}services/ecommerce-website.html">OTA distribution</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:Use the contact form">Use the contact form</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Designed for clarity.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/say-marvel-logo.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="/contact.html" target="_blank" rel="me noopener noreferrer" aria-label="SAY MARVEL contact">${instagramIcon}</a><a class="social-icon-link" href="/contact.html" target="_blank" rel="noopener noreferrer" aria-label="SAY MARVEL contact">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Our approach</a><br><a href="${root}services.html">Travel solutions</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}insights.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Booking system setup</a><br><a href="${root}services/ecommerce-website.html">OTA distribution</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:Use the contact form">Use the contact form</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Designed for clarity.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
