@@ -1,6 +1,8 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   async function get(type){
+    // Do not hydrate legacy source-business CMS records on the SAY MARVEL fork until its own CMS is configured.
+    if(window.SAY_MARVEL_CMS_ENABLED!==true)return[];
     try{const r=await fetch('/api/content?type='+encodeURIComponent(type));if(!r.ok)return[];const d=await r.json();return d.items||[]}catch{return[]}
   }
   function animateStats(){
