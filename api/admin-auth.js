@@ -12,7 +12,8 @@ async function invite(sql,email){
     returning auth_user_id`;
   if(!rows.length)return;
   try{
-    const link='https://say-marvel.com/admin#activate='+token;
+    const siteUrl=String(process.env.SAY_MARVEL_SITE_URL||'https://say-marvel.com').replace(/\\/$/,'');
+    const link=siteUrl+'/admin#activate='+token;
     const response=await fetch('https://api.resend.com/emails',{
       method:'POST',signal:AbortSignal.timeout(10000),
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},
