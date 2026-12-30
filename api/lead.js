@@ -2,7 +2,7 @@ import { getSql, logDatabaseError } from './_neon.js';
 import crypto from 'node:crypto';
 import { notifyOwner, persistOwnerNotification } from './_lead-notification.js';
 const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here']);
-const fallbackEmail='hello@oyeolaonline.com';
+const fallbackEmail='hello@saymarvel.com';
 const clean=(v,max=2000)=>String(v??'').trim().slice(0,max);
 const recentAttempts=new Map();
 function isRateLimited(req){
@@ -39,7 +39,7 @@ function ownerSummary(p,capture){
     const display=typeof value==='object'?JSON.stringify(value):String(value);
     return '<p><strong>'+safeHtml(label)+':</strong> '+safeHtml(display).replace(/\r?\n/g,'<br>')+'</p>';
   });
-  return '<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2>'+
+  return '<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New SAY MARVEL enquiry</h2>'+
     rows.join('')+'<p>Saved through: '+safeHtml(capture)+'</p></div>';
 }
 async function sendResendMail(to,subject,html,replyTo){
@@ -50,7 +50,7 @@ async function sendResendMail(to,subject,html,replyTo){
 
 async function deliverByEmail(payload){
   const response=await fetch(`https://formsubmit.co/ajax/${fallbackEmail}`,{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-    _subject:`Oyeola ${payload.type} enquiry from ${payload.name||payload.email}`,_template:'table',_captcha:'false',
+    _subject:`SAY MARVEL ${payload.type} enquiry from ${payload.name||payload.email}`,_template:'table',_captcha:'false',
     name:payload.name,email:payload.email,service_type:payload.service_type,business_url:payload.business_url,problem:payload.problem,desired_result:payload.desired_result,timeline:payload.timeline,source_page:payload.source_page,score:payload.score??'',result_label:payload.result_label,details:JSON.stringify(payload.details||{}),submitted_at:payload.created_at
   })});
   const result=await response.json().catch(()=>null);
