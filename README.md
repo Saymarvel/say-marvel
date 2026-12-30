@@ -38,3 +38,17 @@ The frontend is a static website with serverless API routes for the content syst
 - Confirm legal business details, privacy policy, contact details and domain.
 - Run mobile, accessibility, SEO and enquiry-form checks.
 - Add the live production domain to canonical URLs and sitemap.
+
+### SAY MARVEL environment variables
+
+Configure these only in the SAY MARVEL deployment:
+
+- `SAY_MARVEL_DATABASE_URL` — dedicated SAY MARVEL Neon Postgres connection string.
+- `SAY_MARVEL_STORAGE_ENDPOINT` — dedicated SAY MARVEL Neon Object Storage endpoint.
+- `SAY_MARVEL_STORAGE_BUCKET` — dedicated SAY MARVEL media bucket.
+- `SAY_MARVEL_STORAGE_ACCESS_KEY_ID` and `SAY_MARVEL_STORAGE_SECRET_ACCESS_KEY` — credentials for that bucket.
+- `SAY_MARVEL_STORAGE_REGION` — storage region, if different from the default.
+- `SAY_MARVEL_NOTIFY_EMAIL` — inbox that should receive project enquiries.
+- `SAY_MARVEL_FROM_EMAIL` and `RESEND_API_KEY` — verified sender and Resend API key for notifications and admin invitations.
+
+The API deliberately reads SAY MARVEL-specific database and storage variables. Do not copy the source owner's environment values into this project.
