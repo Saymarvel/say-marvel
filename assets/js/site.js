@@ -49,17 +49,17 @@
   const robotsMeta = document.querySelector('meta[name="robots"]')?.content?.toLowerCase() || '';
   const currentPath = location.pathname.replace(/\.html$/,'').replace(/\/$/,'') || '/';
   const isDemoChild = currentPath.startsWith('/showroom/') && currentPath !== '/showroom';
-  if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('oyeola-breadcrumb-schema')) {
+  if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('say-marvel-breadcrumb-schema')) {
     const pageLabel = (document.querySelector('h1')?.textContent || document.title.split('|')[0] || 'Page').replace(/\s+/g,' ').trim();
-    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:'https://oyeolaonline.com/' }];
+    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:'https://say-marvel.com/' }];
     if (currentPath.startsWith('/services/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://oyeolaonline.com/services' });
+      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://say-marvel.com/services' });
     } else if (currentPath.startsWith('/case-studies/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://oyeolaonline.com/work' });
+      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://say-marvel.com/work' });
     }
-    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://oyeolaonline.com' + currentPath });
+    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://say-marvel.com' + currentPath });
     const schema = document.createElement('script');
-    schema.id = 'oyeola-breadcrumb-schema';
+    schema.id = 'say-marvel-breadcrumb-schema';
     schema.type = 'application/ld+json';
     schema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:items });
     document.head.appendChild(schema);
@@ -74,7 +74,7 @@
       <div class="container studio-header-row">
         <a class="studio-brand" href="${root}index.html" aria-label="SAY MARVEL home">
           ${brandMark}
-          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>ONLINE</small></span>
+          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>TRAVEL TECHNOLOGY</small></span>
         </a>
         <div class="studio-header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${theme==='light'?'dark':'light'} mode" title="Switch theme"><span data-theme-icon aria-hidden="true">${theme==='light'?'☀':'◐'}</span></button>
@@ -104,7 +104,7 @@
           </nav>
           <div class="studio-menu-meta">
             <div><small>Services</small><a href="${root}websites.html">Booking system setup</a><a href="${root}services/ecommerce-website.html">OTA distribution</a><a href="${root}services/ai-automation.html">Booking operations</a><a href="${root}services/product-films.html">Travel websites</a><a href="${root}services.html">Additional services</a></div>
-            <div><small>Connect</small><a href="mailto:Use the contact form">Email</a><a href="/contact.html" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="/contact.html" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
+            <div><small>Connect</small><a href="${root}contact.html">Email</a><a href="/contact.html" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="/contact.html" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
             <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's build it <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
@@ -124,7 +124,7 @@
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/say-marvel-logo.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="/contact.html" target="_blank" rel="me noopener noreferrer" aria-label="Oyeola on Instagram">${instagramIcon}</a><a class="social-icon-link" href="/contact.html" target="_blank" rel="noopener noreferrer" aria-label="Oyekunle Olalekan on LinkedIn">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Our approach</a><br><a href="${root}services.html">Travel solutions</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Booking system setup</a><br><a href="${root}services/ecommerce-website.html">OTA distribution</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:Use the contact form">Use the contact form</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Designed for clarity.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/say-marvel-logo.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="/contact.html" target="_blank" rel="me noopener noreferrer" aria-label="SAY MARVEL contact">${instagramIcon}</a><a class="social-icon-link" href="/contact.html" target="_blank" rel="noopener noreferrer" aria-label="SAY MARVEL contact">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Our approach</a><br><a href="${root}services.html">Travel solutions</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Booking system setup</a><br><a href="${root}services/ecommerce-website.html">OTA distribution</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:Use the contact form">Use the contact form</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Designed for clarity.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
@@ -295,7 +295,7 @@
       }
       result.innerHTML = `<p class="eyebrow">Recommended next step</p><h3>${title}</h3><p>${copy}</p><a class="btn small" href="${href}">${label}</a>`;
       result.classList.remove('hidden');
-      window.oyeolaTrack?.('start_here_recommendation', { area: state.area, outcome: state.outcome });
+      window.sayMarvelTrack?.('start_here_recommendation', { area: state.area, outcome: state.outcome });
     };
     $$('[data-choice]', finder).forEach(button => button.addEventListener('click', () => {
       const group = button.dataset.group;
@@ -324,7 +324,7 @@
         $(`[data-metric="${i}"]`, demo).textContent = view[(i - 1) * 2 + 1];
         $(`[data-label="${i}"]`, demo).textContent = view[(i - 1) * 2 + 2];
       }
-      window.oyeolaTrack?.('operations_demo_view', { view: button.dataset.demoView });
+      window.sayMarvelTrack?.('operations_demo_view', { view: button.dataset.demoView });
     }));
   }
 
@@ -520,14 +520,14 @@
     applyFilter();
   }
 
-  window.oyeolaTrack = window.oyeolaTrack || ((eventName, detail = {}) => {
-    window.dispatchEvent(new CustomEvent('oyeola:track', { detail: { eventName, ...detail } }));
+  window.sayMarvelTrack = window.sayMarvelTrack || ((eventName, detail = {}) => {
+    window.dispatchEvent(new CustomEvent('say-marvel:track', { detail: { eventName, ...detail } }));
   });
 
   $$('a[href],button').forEach(element => element.addEventListener('click', () => {
     const label = (element.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120);
     if (/check|start|enquir|planner|demo|case study|contact|build|project/i.test(label)) {
-      window.oyeolaTrack('conversion_click', { label, href: element.getAttribute('href') || '' });
+      window.sayMarvelTrack('conversion_click', { label, href: element.getAttribute('href') || '' });
     }
   }));
 
