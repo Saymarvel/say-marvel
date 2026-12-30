@@ -49,6 +49,7 @@ Configure these only in the SAY MARVEL deployment:
 - `SAY_MARVEL_STORAGE_ACCESS_KEY_ID` and `SAY_MARVEL_STORAGE_SECRET_ACCESS_KEY` — credentials for that bucket.
 - `SAY_MARVEL_STORAGE_REGION` — storage region, if different from the default.
 - `SAY_MARVEL_NOTIFY_EMAIL` — inbox that should receive project enquiries.
+- `SAY_MARVEL_SITE_URL` — public site origin used for admin activation links.
 - `SAY_MARVEL_FROM_EMAIL` and `RESEND_API_KEY` — verified sender and Resend API key for notifications and admin invitations.
 
 The API deliberately reads SAY MARVEL-specific database and storage variables. Do not copy the source owner's environment values into this project.
