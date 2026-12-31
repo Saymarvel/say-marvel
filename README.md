@@ -36,7 +36,7 @@ For email delivery, configure `RESEND_API_KEY`, `SAY_MARVEL_FROM_EMAIL` and (if 
 
 The legacy case-study, industry-portfolio and additional-portfolio HTML pages are redirected away from the public showcase. Their source assets remain in the repository for archival/reference purposes only and must not be reused as SAY MARVEL client proof without separate rights and attribution review.
 
-The public `/work` page is now a concept gallery linking to interactive demos. Demo pages explicitly identify themselves as concept demonstrations, not commissioned client projects, live booking systems, connected OTA accounts or verified business results. Only the travel, hospitality and operations demos are included in the sitemap; broader demo experiments are noindex.
+The public `/work` page is now a concept gallery linking to interactive demos. Demo pages explicitly identify themselves as concept demonstrations, not commissioned client projects, live booking systems, connected OTA accounts or verified business results. Only the travel, hospitality and operations demos are included in the sitemap; broader demo experiments are noindex. The retained `/showroom/` microsites are noindex and display a persistent concept-only disclosure. Standalone sample-review pages redirect to the demo directory.
 
 Do not publish original client reviews, portfolio claims or business information as SAY MARVEL proof.
 
