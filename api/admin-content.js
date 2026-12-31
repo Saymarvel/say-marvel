@@ -2,6 +2,7 @@ import { getSql, authorizeAdmin, mapItem } from './_neon.js';
 const TYPES=new Set(['project','review','service','tool','skill','credential','demo','stat','setting','blog','lead']);
 
 export default async function handler(req,res){
+  if(process.env.SAY_MARVEL_CMS_ENABLED!=='true') return res.status(503).json({error:'SAY MARVEL admin CMS is not configured.'});
   let sql;
   try{sql=getSql()}catch(e){return res.status(503).json({error:e.message})}
   const session=await authorizeAdmin(req); if(!session) return res.status(401).json({error:'Unauthorized'});
