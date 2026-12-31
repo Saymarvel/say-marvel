@@ -20,7 +20,10 @@
   const active = isHome ? 'home'
     : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
-    : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
+    : path.includes('industries') ? 'industries'
+    : path.includes('platforms') ? 'platforms'
+    : path.includes('operations') ? 'operations'
+    : path.includes('/services/') || path.includes('services') || path.includes('website') ? 'services'
     : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   document.documentElement.classList.add('site-ready');
 
