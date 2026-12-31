@@ -10,6 +10,7 @@ export async function readPublicContent(sql,type=''){
 
 export default async function handler(req,res){
   if(req.method!=='GET') return res.status(405).json({error:'Method not allowed'});
+  if(process.env.SAY_MARVEL_CMS_ENABLED!=='true') return res.status(503).json({error:'SAY MARVEL content service is not configured.'});
   const type=String(req.query.type||'').trim();
   if(type && !TYPES.has(type)) return res.status(400).json({error:'Invalid content type'});
   try{

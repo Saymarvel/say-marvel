@@ -1,111 +1,58 @@
-# Oyeola Online
+# SAY MARVEL
 
-**Live website:** https://oyeolaonline.com
+Travel technology, booking operations and digital support for tour operators, travel agencies, hotels, activity providers and accommodation businesses.
 
-Founder-led digital studio for websites, operations systems and premium digital products.
+## Project
 
-The public site is deployed on Vercel. The application backend now uses **Neon only** for CMS data, admin sessions, leads and media storage. Supabase is not part of the Oyeola architecture.
+This repository is the SAY MARVEL working fork of the original website source. The rebrand keeps the existing static-site architecture and visual system while adapting the public business content to SAY MARVEL.
 
-## Neon production backend
+**Current preview URL:** https://say-marvel.vercel.app  
+**Primary contact:** hello@saymarvel.com  
+**Partnership enquiries:** partnership@saymarvel.com  
+**WhatsApp:** +23481080206592  
+**Alternative WhatsApp:** +2348103572693
 
-Project: `author-scout-team-bot`  
-Project ID: `divine-silence-16162248`  
-Production branch: `oyeola-web-production`  
-Branch ID: `br-super-moon-b5rfh8yp`  
-Database: `oyeola_web`  
-Database role: `oyeola_web_owner`
+## Service positioning
 
-The production backend connects directly to the `oyeola_web` Neon Postgres database from Vercel Functions. The branch also has a public-read Neon Object Storage bucket named `oyeola-media`.
+- OTA distribution and listing administration
+- Tour and activity booking system configuration
+- Travel and hospitality website development
+- Vacation rental distribution support
+- Hotel and hospitality technology support
+- Travel SEO and listing optimisation
+- Booking administration and virtual assistance
 
-### Required Vercel environment
+Platform references are descriptive. They do not imply official partnerships, certifications, account privileges or guaranteed integrations.
 
-- `NEON_DATABASE_URL` or `DATABASE_URL` — connection string for `oyeola_web`
-- `NEON_STORAGE_ENDPOINT` — optional; defaults to the Oyeola production storage endpoint
-- `NEON_STORAGE_BUCKET` — optional; defaults to `oyeola-media`
-- `NEON_STORAGE_REGION` — optional; defaults to `us-east-2`
-- `NEON_STORAGE_ACCESS_KEY_ID` — required only for direct admin uploads
-- `NEON_STORAGE_SECRET_ACCESS_KEY` — required only for direct admin uploads
+## Architecture notes
 
-Optional email settings:
+The source includes static HTML pages, shared CSS and JavaScript, serverless API routes and a content-management interface. The original repository also contains a Neon-backed CMS and storage configuration.
 
-- `RESEND_API_KEY`
-- `OYEOLA_FROM_EMAIL`
+**Before production deployment:** configure a separate SAY MARVEL database, storage bucket, email delivery and admin credentials. Do not reuse the original business's database, storage credentials, API keys or production environment variables. Infrastructure and credentials have not been changed as part of the content rebrand.
 
-## CMS
+The public pages should be reviewed for any remaining legacy CMS records before the production domain is pointed to this fork. Public CMS hydration and the admin APIs are disabled by default in this fork. Set `SAY_MARVEL_CMS_ENABLED=true` only after SAY MARVEL has its own clean CMS database, storage bucket and admin credentials.
 
-Private admin portal: `/admin/`
+For email delivery, configure `RESEND_API_KEY`, `SAY_MARVEL_FROM_EMAIL` and (if used) `SAY_MARVEL_NOTIFY_EMAIL`. The lead endpoint also has a FormSubmit fallback to `hello@saymarvel.com`. For database-backed lead capture and content, configure a new `NEON_DATABASE_URL` or `DATABASE_URL` pointing to a SAY MARVEL-owned database. Configure storage credentials and a SAY MARVEL-owned bucket separately. Do not copy the source project's database, storage or email credentials.
 
-The admin link is intentionally excluded from public navigation.
+The legacy case-study, industry-portfolio and additional-portfolio HTML pages are redirected away from the public showcase. Their source assets remain in the repository for archival/reference purposes only and must not be reused as SAY MARVEL client proof without separate rights and attribution review.
 
-The CMS controls:
+The public `/work` page is now a concept gallery linking to interactive demos. Demo pages explicitly identify themselves as concept demonstrations, not commissioned client projects, live booking systems, connected OTA accounts or verified business results. Only the travel, hospitality and operations demos are included in the sitemap; broader demo experiments are noindex. The retained `/showroom/` microsites are noindex and display a persistent concept-only disclosure. Standalone sample-review pages redirect to the demo directory.
 
-- portfolio projects and project stories
-- reviews and testimonials
-- services
-- tools
-- skills
-- credentials and certificates
-- demos
-- homepage statistics
-- global settings
-- captured leads
+Do not publish original client reviews, portfolio claims or business information as SAY MARVEL proof.
 
-Published records are stored in `public.cms_items`. Public pages read published records through the server-side `/api/content` Neon query endpoint. The `public.cms_public_items` view remains available for future Data API use.
+## Development
 
-Admin authentication is also stored in Neon:
+The project uses Node.js ES modules and serverless functions. Install dependencies with:
 
-- `cms_admin_config`
-- `cms_admin_sessions`
+```bash
+npm install
+```
 
-The first visit to the private admin portal uses a one-time setup key to create the admin email and password. After setup, sessions are stored as hashed tokens in Neon.
+The dependency manifest is intentionally retained from the source project. Deployment settings and environment variables must be reviewed independently before launch.
 
-## Portfolio media
+## Content and trust policy
 
-Neon Object Storage bucket: `oyeola-media`
-
-Projects support:
-
-- thumbnail
-- hero image
-- full-page screenshot
-- multiple gallery images
-- walkthrough video URL
-- tools and skills
-- branding contribution
-- project story
-- related demo
-- related review
-
-Large walkthrough videos should use a video host/CDN and be linked by URL. Smaller screenshots, logos and PDFs can be uploaded from Admin when the Neon Storage credentials are configured on Vercel.
-
-## Lead capture
-
-`/api/lead` stores enquiries in Neon as private `lead` CMS records. If Neon database capture is unavailable, the form falls back to FormSubmit so the public enquiry does not dead-end.
-
-The Admin portal includes a Leads section.
-
-## Diagnostics
-
-- `website-check.html` evaluates clarity, trust and conversion.
-- `operations-check.html` evaluates visibility, handoffs, reporting, capacity and reliability.
-- Both can feed project enquiries into the Neon lead store.
-
-## Theme system
-
-The public site supports dark and light themes. The preference persists between pages and switches the Oyeola header logo automatically.
-
-## Public CMS behavior
-
-The website keeps hard-coded fallback content so the public site remains usable if the Neon content endpoint is temporarily unavailable.
-
-## Database schema
-
-The live Neon schema is documented in `neon/schema.sql`.
-
-## Showroom update
-
-Modu Atelier is the fourth full website concept in `/showroom/modu-atelier/` (14 pages). Images are illustrative, and interactions prepare design enquiries rather than real orders.
-
-## Public services
-
-Oyeola Online provides website design and redesign, Wix and Wix Studio design, WordPress and ecommerce website work, business automation and CRM systems, and custom digital planner design.
+- Do not invent testimonials, customer counts, credentials or project outcomes.
+- Do not attribute the source business's portfolio work to SAY MARVEL.
+- Describe OTAs, booking systems, property management systems, channel managers, website platforms and payment providers according to their actual roles.
+- Confirm platform access, eligibility and integration support before accepting platform-specific work.

@@ -6,7 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const path = location.pathname.toLowerCase();
   let savedTheme = null;
-  try { savedTheme = localStorage.getItem('oyeola-theme'); } catch (_) { /* storage may be unavailable */ }
+  try { savedTheme = localStorage.getItem('saymarvel-theme'); } catch (_) { /* storage may be unavailable */ }
   if (!['light','dark'].includes(savedTheme)) savedTheme = null;
   const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   let theme = savedTheme || (systemLight ? 'light' : 'dark');
@@ -20,7 +20,10 @@
   const active = isHome ? 'home'
     : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
-    : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
+    : path.includes('industries') ? 'industries'
+    : path.includes('platforms') ? 'platforms'
+    : path.includes('operations') ? 'operations'
+    : path.includes('/services/') || path.includes('services') || path.includes('website') ? 'services'
     : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   document.documentElement.classList.add('site-ready');
 
@@ -51,13 +54,13 @@
   const isDemoChild = currentPath.startsWith('/showroom/') && currentPath !== '/showroom';
   if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('oyeola-breadcrumb-schema')) {
     const pageLabel = (document.querySelector('h1')?.textContent || document.title.split('|')[0] || 'Page').replace(/\s+/g,' ').trim();
-    const items = [{ '@type':'ListItem', position:1, name:'Oyeola Online', item:'https://oyeolaonline.com/' }];
+    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:location.origin+'/' }];
     if (currentPath.startsWith('/services/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://oyeolaonline.com/services' });
+      items.push({ '@type':'ListItem', position:2, name:'Services', item:location.origin+'/services' });
     } else if (currentPath.startsWith('/case-studies/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://oyeolaonline.com/work' });
+      items.push({ '@type':'ListItem', position:2, name:'Work', item:location.origin+'/work' });
     }
-    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://oyeolaonline.com' + currentPath });
+    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:location.origin + currentPath });
     const schema = document.createElement('script');
     schema.id = 'oyeola-breadcrumb-schema';
     schema.type = 'application/ld+json';
@@ -72,13 +75,13 @@
     const brandMark = `<span class="brand-infinity" aria-hidden="true"><svg viewBox="0 0 128 72" role="presentation"><defs><linearGradient id="oyInfinityGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#08c83d"/><stop offset=".52" stop-color="#20ef58"/><stop offset="1" stop-color="#a4ff4f"/></linearGradient></defs><path class="brand-infinity-base" pathLength="100" d="M9 37C9 20 28 12 42 27L64 50C78 65 101 59 101 36C101 16 79 10 65 26L43 50C29 65 9 58 9 37Z"/><path class="brand-infinity-flow" pathLength="100" d="M9 37C9 20 28 12 42 27L64 50C78 65 101 59 101 36C101 16 79 10 65 26L43 50C29 65 9 58 9 37Z"/></svg></span>`;
     header.outerHTML = `<header class="site-header studio-header">
       <div class="container studio-header-row">
-        <a class="studio-brand" href="${root}index.html" aria-label="Oyeola Online home">
+        <a class="studio-brand" href="${root}index.html" aria-label="SAY MARVEL home">
           ${brandMark}
-          <span class="studio-brand-type"><strong>OYEOLA</strong><small>ONLINE</small></span>
+          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>TRAVEL TECHNOLOGY</small></span>
         </a>
         <div class="studio-header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${theme==='light'?'dark':'light'} mode" title="Switch theme"><span data-theme-icon aria-hidden="true">${theme==='light'?'☀':'◐'}</span></button>
-          <a class="studio-project-cta" href="${root}contact.html">Start a project <span class="studio-project-cta-icon" aria-hidden="true">↗</span></a>
+          <a class="studio-project-cta" href="${root}contact.html">Discuss your business <span class="studio-project-cta-icon" aria-hidden="true">↗</span></a>
           <button class="studio-menu-btn" type="button" aria-controls="studio-menu" aria-label="Open menu" aria-expanded="false">
             <span class="studio-menu-label">Menu</span>
             <span class="studio-menu-orb" aria-hidden="true"><span></span><span></span></span>
@@ -91,47 +94,40 @@
       <div class="studio-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
         <div class="container studio-menu-inner">
           <div class="studio-menu-top">
-            <span>Explore Oyeola Online</span>
+            <span>Explore SAY MARVEL</span>
             <button class="studio-menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
           </div>
           <nav class="studio-menu-nav" aria-label="Primary navigation">
-            <a class="${active==='work'?'active':''}" href="${root}work.html"><span>01</span>My work</a>
-            <a class="${active==='showroom'?'active':''}" href="${root}showroom/index.html"><span>02</span>Website showroom</a>
-            <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
-            <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
-            <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
-            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
+            <a class="${active==='services'?'active':''}" href="${root}services.html"><span>01</span>Services</a>
+            <a class="${active==='industries'?'active':''}" href="${root}industries.html"><span>02</span>Industries</a>
+            <a class="${active==='platforms'?'active':''}" href="${root}platforms.html"><span>03</span>Platforms</a>
+            <a class="${active==='operations'?'active':''}" href="${root}operations.html"><span>04</span>Operations</a>
+            <a class="${active==='work'?'active':''}" href="${root}work.html"><span>05</span>Concepts</a>
+            <a class="${active==='about'?'active':''}" href="${root}about.html"><span>06</span>About</a>
+            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>07</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
-            <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}services/ai-automation.html">AI automation</a><a href="${root}services/product-films.html">Product films</a><a href="${root}additional-services.html">Additional services</a></div>
-            <div><small>Connect</small><a href="mailto:hello@oyeolaonline.com">Email</a><a href="https://www.instagram.com/oyeola3168/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/olalekan-oyekunle/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
-            <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's build it <span aria-hidden="true">↗</span></a></div>
+            <div><small>Services</small><a href="${root}services.html">Travel website development</a><a href="${root}platforms.html">Booking systems &amp; platforms</a><a href="${root}operations.html">Booking operations support</a><a href="${root}industries.html">Industries served</a></div>
+            <div><small>Connect</small><a href="mailto:hello@saymarvel.com">Email</a><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
+            <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's discuss your requirements <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
       </div>
     </div>`;
   }
 
-  let icon = document.querySelector('link[rel="icon"]');
-  if (!icon) {
-    icon = document.createElement('link');
-    icon.rel = 'icon';
-    document.head.appendChild(icon);
-  }
-  icon.href = `${root}assets/logos/favicon-96.png`;
-  icon.type = 'image/png';
-  icon.sizes = '96x96';
+  // Legacy source favicon removed; a SAY MARVEL brand asset can be added after approval.
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/logo-horizontal-dark.svg?v=20261018-footer1" alt="Oyeola Online — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="https://www.instagram.com/oyeola3168/" target="_blank" rel="me noopener noreferrer" aria-label="Oyeola on Instagram">${instagramIcon}</a><a class="social-icon-link" href="https://www.linkedin.com/in/olalekan-oyekunle/" target="_blank" rel="noopener noreferrer" aria-label="Oyekunle Olalekan on LinkedIn">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}work.html">My work</a><br><a href="${root}showroom/index.html">Website showroom</a><br><a href="${root}about.html">About Oyeola Online</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:hello@oyeolaonline.com">hello@oyeolaonline.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Oyeola Online</span><span>Designed for clarity.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html" aria-label="SAY MARVEL home"><strong>SAY MARVEL</strong></a><p>Travel technology. Better connected bookings.</p><div class="footer-socials"><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Services</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}work.html">Concept gallery</a><br><a href="${root}demos.html">Interactive demos</a><br><a href="${root}about.html">About SAY MARVEL</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/booking-website.html">Booking website solutions</a><br><a href="${root}services/website-growth-setup.html">Travel website optimisation</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Discuss your business</a><br><a href="mailto:hello@saymarvel.com">hello@saymarvel.com</a><br><a href="mailto:partnership@saymarvel.com">partnership@saymarvel.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Travel technology and operations support.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
   const applyTheme = next => {
     theme = next;
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('oyeola-theme', next); } catch (_) { /* session theme still works */ }
+    try { localStorage.setItem('saymarvel-theme', next); } catch (_) { /* session theme still works */ }
     const logo = $('[data-theme-logo]');
     if (logo) logo.src = root + 'assets/logos/' + (next === 'light' ? 'logo-horizontal-light.svg' : 'logo-horizontal-dark.svg');
     const toggle = $('.theme-toggle');

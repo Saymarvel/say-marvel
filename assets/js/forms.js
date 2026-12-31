@@ -2,7 +2,7 @@
   const forms = [...document.querySelectorAll('[data-lead-form]')];
   if (!forms.length) return;
 
-  const fallbackEmail = 'hello@oyeolaonline.com';
+  const fallbackEmail = 'hello@saymarvel.com';
   const pageParams = new URLSearchParams(location.search);
   const contextFields = ['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign'];
   const serviceLabels = {'klaviyo':'Klaviyo Email Marketing','social-media-management':'Social Media Management','social-post-design':'Social Media Post Design','virtual-assistance':'Virtual Assistance','content-video':'Content & Video','digital-planners':'Digital Planner Design','automation':'Standalone Automation'};
@@ -99,7 +99,7 @@
       }
 
       if (status) {
-        status.textContent = notification === 'unconfirmed' ? 'Your enquiry was saved. Email notification could not be confirmed; you can also contact hello@oyeolaonline.com.' : (form.dataset.success || 'Thanks — your details were received.');
+        status.textContent = notification === 'unconfirmed' ? 'Your enquiry was saved. Email notification could not be confirmed; you can also contact hello@saymarvel.com.' : (form.dataset.success || 'Thanks — your details were received.');
         status.className = 'form-status success';
       }
       form.querySelectorAll('[data-unlock]').forEach(el => el.hidden = false);

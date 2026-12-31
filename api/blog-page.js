@@ -42,6 +42,7 @@ function blockHtml(b){
 }
 export default async function handler(req,res){
  if(req.method!=='GET')return res.status(405).end();
+ if(process.env.SAY_MARVEL_CMS_ENABLED!=='true')return res.status(503).send('SAY MARVEL insights are not configured yet.');
  const slug=String(req.query.slug||'').toLowerCase();
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return res.status(404).send('Article not found');
  try{
