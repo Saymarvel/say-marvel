@@ -29,6 +29,7 @@ async function invite(sql,email){
 
 export default async function handler(req,res){
   res.setHeader('Cache-Control','private, no-store');
+  if(process.env.SAY_MARVEL_CMS_ENABLED!=='true') return res.status(503).json({error:'SAY MARVEL admin CMS is not configured.'});
   try{return await handle(req,res,getSql())}
   catch{return res.status(503).json({error:'Portal temporarily unavailable. Please try again.'})}
 }
