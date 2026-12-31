@@ -30,7 +30,11 @@ The source includes static HTML pages, shared CSS and JavaScript, serverless API
 
 **Before production deployment:** configure a separate SAY MARVEL database, storage bucket, email delivery and admin credentials. Do not reuse the original business's database, storage credentials, API keys or production environment variables. Infrastructure and credentials have not been changed as part of the content rebrand.
 
-The public pages should be reviewed for any remaining legacy CMS records before the production domain is pointed to this fork. Do not publish original client reviews, portfolio claims or business information as SAY MARVEL proof.
+The public pages should be reviewed for any remaining legacy CMS records before the production domain is pointed to this fork. Public CMS hydration is disabled by default in this fork; only enable it after SAY MARVEL has its own clean CMS data and database.
+
+For email delivery, configure `RESEND_API_KEY`, `SAY_MARVEL_FROM_EMAIL` and (if used) `SAY_MARVEL_NOTIFY_EMAIL`. The lead endpoint also has a FormSubmit fallback to `hello@saymarvel.com`. For database-backed lead capture and content, configure a new `NEON_DATABASE_URL` or `DATABASE_URL` pointing to a SAY MARVEL-owned database. Configure storage credentials and a SAY MARVEL-owned bucket separately. Do not copy the source project's database, storage or email credentials.
+
+Do not publish original client reviews, portfolio claims or business information as SAY MARVEL proof.
 
 ## Development
 
