@@ -65,11 +65,13 @@ export default async function handler(req,res){
   if(!allowedTypes.has(type)||!isMailbox(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
   const payload={type,name:singleLine(clean(body.name,160)),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:body.score!=null && body.score!=="" && Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
   let capture='', savedSlug='', savedSql=null;
+  if(process.env.SAY_MARVEL_CMS_ENABLED==='true'){
   try{
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
     await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values('lead',${slug},${'Lead: '+(payload.name||payload.email)},'draft',false,0,${JSON.stringify({...payload,owner_notification:'pending',excerpt:payload.problem||payload.desired_result||payload.email})}::jsonb)`;
     capture='neon'; savedSlug=slug; savedSql=sql;
   }catch(error){logDatabaseError('Neon lead insert failed',error)}
+  }
   if(!capture){
     try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email SAY MARVEL directly.'})}
   }
