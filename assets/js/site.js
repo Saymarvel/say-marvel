@@ -54,13 +54,13 @@
   const isDemoChild = currentPath.startsWith('/showroom/') && currentPath !== '/showroom';
   if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('oyeola-breadcrumb-schema')) {
     const pageLabel = (document.querySelector('h1')?.textContent || document.title.split('|')[0] || 'Page').replace(/\s+/g,' ').trim();
-    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:'https://saymarvel.com/' }];
+    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:location.origin+'/' }];
     if (currentPath.startsWith('/services/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://saymarvel.com/services' });
+      items.push({ '@type':'ListItem', position:2, name:'Services', item:location.origin+'/services' });
     } else if (currentPath.startsWith('/case-studies/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://saymarvel.com/work' });
+      items.push({ '@type':'ListItem', position:2, name:'Work', item:location.origin+'/work' });
     }
-    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://saymarvel.com' + currentPath });
+    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:location.origin + currentPath });
     const schema = document.createElement('script');
     schema.id = 'oyeola-breadcrumb-schema';
     schema.type = 'application/ld+json';
@@ -102,8 +102,9 @@
             <a class="${active==='industries'?'active':''}" href="${root}industries.html"><span>02</span>Industries</a>
             <a class="${active==='platforms'?'active':''}" href="${root}platforms.html"><span>03</span>Platforms</a>
             <a class="${active==='operations'?'active':''}" href="${root}operations.html"><span>04</span>Operations</a>
-            <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
-            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
+            <a class="${active==='work'?'active':''}" href="${root}work.html"><span>05</span>Concepts</a>
+            <a class="${active==='about'?'active':''}" href="${root}about.html"><span>06</span>About</a>
+            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>07</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
             <div><small>Services</small><a href="${root}services.html">Travel website development</a><a href="${root}platforms.html">Booking systems &amp; platforms</a><a href="${root}operations.html">Booking operations support</a><a href="${root}industries.html">Industries served</a></div>
@@ -119,7 +120,7 @@
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html" aria-label="SAY MARVEL home"><strong>SAY MARVEL</strong></a><p>Travel technology. Better connected bookings.</p><div class="footer-socials"><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Services</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}about.html">About SAY MARVEL</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/booking-website.html">Booking website solutions</a><br><a href="${root}services/website-growth-setup.html">Travel website optimisation</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Discuss your business</a><br><a href="mailto:hello@saymarvel.com">hello@saymarvel.com</a><br><a href="mailto:partnership@saymarvel.com">partnership@saymarvel.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Travel technology and operations support.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html" aria-label="SAY MARVEL home"><strong>SAY MARVEL</strong></a><p>Travel technology. Better connected bookings.</p><div class="footer-socials"><a href="https://wa.me/23481080206592" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><div><strong>Explore</strong><p><a href="${root}services.html">Services</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}work.html">Concept gallery</a><br><a href="${root}demos.html">Interactive demos</a><br><a href="${root}about.html">About SAY MARVEL</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/booking-website.html">Booking website solutions</a><br><a href="${root}services/website-growth-setup.html">Travel website optimisation</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Discuss your business</a><br><a href="mailto:hello@saymarvel.com">hello@saymarvel.com</a><br><a href="mailto:partnership@saymarvel.com">partnership@saymarvel.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Travel technology and operations support.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
