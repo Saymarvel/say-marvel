@@ -6,7 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const path = location.pathname.toLowerCase();
   let savedTheme = null;
-  try { savedTheme = localStorage.getItem('oyeola-theme'); } catch (_) { /* storage may be unavailable */ }
+  try { savedTheme = localStorage.getItem('saymarvel-theme'); } catch (_) { /* storage may be unavailable */ }
   if (!['light','dark'].includes(savedTheme)) savedTheme = null;
   const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   let theme = savedTheme || (systemLight ? 'light' : 'dark');
@@ -112,15 +112,7 @@
     </div>`;
   }
 
-  let icon = document.querySelector('link[rel="icon"]');
-  if (!icon) {
-    icon = document.createElement('link');
-    icon.rel = 'icon';
-    document.head.appendChild(icon);
-  }
-  icon.href = `${root}assets/logos/favicon-96.png`;
-  icon.type = 'image/png';
-  icon.sizes = '96x96';
+  // Legacy source favicon removed; a SAY MARVEL brand asset can be added after approval.
 
   const footer = $('footer.footer');
   if (footer) {
@@ -131,7 +123,7 @@
   const applyTheme = next => {
     theme = next;
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('oyeola-theme', next); } catch (_) { /* session theme still works */ }
+    try { localStorage.setItem('saymarvel-theme', next); } catch (_) { /* session theme still works */ }
     const logo = $('[data-theme-logo]');
     if (logo) logo.src = root + 'assets/logos/' + (next === 'light' ? 'logo-horizontal-light.svg' : 'logo-horizontal-dark.svg');
     const toggle = $('.theme-toggle');
