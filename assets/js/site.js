@@ -77,7 +77,7 @@
       <div class="container studio-header-row">
         <a class="studio-brand" href="${root}index.html" aria-label="SAY MARVEL home">
           ${brandMark}
-          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>ONLINE</small></span>
+          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>TRAVEL TECHNOLOGY</small></span>
         </a>
         <div class="studio-header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${theme==='light'?'dark':'light'} mode" title="Switch theme"><span data-theme-icon aria-hidden="true">${theme==='light'?'☀':'◐'}</span></button>
