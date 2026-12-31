@@ -43,7 +43,7 @@ function ownerSummary(p,capture){
     rows.join('')+'<p>Saved through: '+safeHtml(capture)+'</p></div>';
 }
 async function sendResendMail(to,subject,html,replyTo){
-  const response=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[to],subject,html,reply_to:replyTo})});
+  const response=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.SAY_MARVEL_FROM_EMAIL,to:[to],subject,html,reply_to:replyTo})});
   if(!response.ok)throw new Error('Email provider returned '+response.status);
 }
 
@@ -71,18 +71,18 @@ export default async function handler(req,res){
     capture='neon'; savedSlug=slug; savedSql=sql;
   }catch(error){logDatabaseError('Neon lead insert failed',error)}
   if(!capture){
-    try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email Oyeola directly.'})}
+    try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email SAY MARVEL directly.'})}
   }
   // Save is independent of notification. Never report an email as sent unless the provider accepts it.
   const receipt=type==='planner-download'
     ? 'Your requested planner sample is unlocked on the page.'
     : 'Your enquiry has been received.';
   const note=ownerSummary(payload,capture);
-  const resendConfigured=Boolean(process.env.RESEND_API_KEY&&process.env.OYEOLA_FROM_EMAIL);
+  const resendConfigured=Boolean(process.env.RESEND_API_KEY&&process.env.SAY_MARVEL_FROM_EMAIL);
   const notification=await notifyOwner({
     capture,
     resendConfigured,
-    resend:()=>sendResendMail(process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note,payload.email),
+    resend:()=>sendResendMail(process.env.SAY_MARVEL_NOTIFY_EMAIL||fallbackEmail,'New SAY MARVEL '+type+' enquiry from '+(payload.name||payload.email),note,payload.email),
     fallback:()=>deliverByEmail(payload)
   });
   if(notification==='unconfirmed')console.warn('Lead saved but owner email notification unconfirmed');
@@ -92,7 +92,7 @@ export default async function handler(req,res){
     catch(error){logDatabaseError('Lead notification status update failed',error)}
   }
   if(resendConfigured){
-    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p><p>If you need to add anything, reply to this email.</p></div>',fallbackEmail)}
+    try{await sendResendMail(email,'SAY MARVEL received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p><p>If you need to add anything, reply to this email.</p></div>',fallbackEmail)}
     catch{console.warn('Lead receipt notification unconfirmed')}
   }
 
